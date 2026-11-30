@@ -5,10 +5,11 @@ using UnityEngine;
 [RequireComponent(typeof(Enemy))]
 public class EnemyMover : MonoBehaviour
 {
-    [SerializeField] List<Waypoint> path = new List<Waypoint>();
-    [SerializeField] [Range(0f, 5f)] float speed = 1f;
+    [SerializeField] private List<Waypoint> path = new List<Waypoint>();
+    [SerializeField] [Range(0f, 5f)] private float speed = 1f;
 
-    Enemy enemy;
+    private Enemy enemy;
+    private float alteredSpeed;
 
     void OnEnable()
     {
@@ -20,9 +21,10 @@ public class EnemyMover : MonoBehaviour
     private void Start()
     {
         enemy = GetComponent<Enemy>();
+        alteredSpeed = speed;
     }
 
-    void FindPath()
+    private void FindPath()
     {
         path.Clear();
 
@@ -40,18 +42,18 @@ public class EnemyMover : MonoBehaviour
         }
     }
 
-    void ReturnToPath()
+    private void ReturnToPath()
     {
         transform.position = path[0].transform.position;
     }
 
-    void FinishPath()
+    private void FinishPath()
     {
-        //enemy.StealGold();
-        //gameObject.SetActive(false);
+        enemy.StealGold();
+        gameObject.SetActive(false);
     }
 
-    IEnumerator FollowPath()
+    private IEnumerator FollowPath()
     {
         foreach(Waypoint waypoint in path)
         {
@@ -63,16 +65,18 @@ public class EnemyMover : MonoBehaviour
 
             while(travelPercent < 1f)
             {
-                travelPercent += Time.deltaTime * speed;
+                travelPercent += Time.deltaTime * (speed * alteredSpeed);
                 transform.position = Vector3.Lerp(startPosition, endPosition, travelPercent);
                 yield return new WaitForEndOfFrame();
             }
-
-            
-            
             
         }
 
         FinishPath();
+    }
+
+    public void AlterSpeed(float speedDecreaser)
+    {
+        alteredSpeed = speedDecreaser;
     }
 }

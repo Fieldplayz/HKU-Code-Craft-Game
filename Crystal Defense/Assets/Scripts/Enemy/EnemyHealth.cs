@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.UI;
+using System.Runtime.CompilerServices;
 
 [RequireComponent(typeof(Enemy))]
 public class EnemyHealth : MonoBehaviour, IDamageable, IKill
@@ -18,10 +19,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IKill
     [SerializeField] private HealthBar healthBar;
     
 
-    int damage;
-    float currentHealth = 0;
+    private int damage;
+    private float currentHealth = 0;
 
-    Enemy enemy;
+    private Enemy enemy;
+    private EnemyStatus enemyStatus;
 
     void OnEnable()
     {
@@ -33,25 +35,19 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IKill
     private void Start()
     {
         enemy = GetComponent<Enemy>();
+        enemyStatus = GetComponent<EnemyStatus>();
     }
 
     private void OnParticleCollision(GameObject other)
     {
-        if (other.tag == "Ballista")
+        Projectile hitProjectile = other.GetComponent<Projectile>();
+        float _statusEffectChance = UnityEngine.Random.Range(0, 1.1f); 
+
+        Damage(hitProjectile.ProjectileDamage);
+        
+        if (_statusEffectChance <= hitProjectile.StatusEffect.StatusEffectChance && !enemyStatus.GetActiveStatus())
         {
-            Damage(ballistaDamage);
-        }
-        else if (other.tag == "BoostedBallista")
-        {
-            Damage(boostedBallistaDamage);
-        }
-        else if (other.tag == "Turret")
-        {
-            Damage(turretDamage);
-        }
-        else if (other.tag == "BoostedTurret")
-        {
-            Damage(boostedTurretDamage);
+            enemyStatus.SetStatusEffect(hitProjectile.StatusEffect);
         }
     }
 
