@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StatusTimer: 4
   StatusColor: {r: 0.1952168, g: 0.8207547, b: 0.0077429875, a: 0}
-  Damage: 4
+  Damage: 5
   DamageTimer: 1
   DecreaseMovementSpeed: 1
-  statusEffectChance: 0.2
+  StatusEffectChance: 0.15

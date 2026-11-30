@@ -28,6 +28,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8050753651692005741}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 17.333246, y: 4.04, z: 7.6035066}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
@@ -35,11 +36,10 @@ Transform:
   m_Children:
   - {fileID: 4619812614988743224}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &8050753651701357227
 Animator:
-  serializedVersion: 4
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -53,10 +53,12 @@ Animator:
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &5655938405302070888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,9 +97,17 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8050753651692005741}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 1, y: 1.67, z: 2.5}
   m_Center: {x: 0, y: 0.7, z: 0.29}
 --- !u!54 &7981593927563623516
@@ -107,10 +117,21 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8050753651692005741}
-  serializedVersion: 2
+  serializedVersion: 4
   m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
@@ -121,6 +142,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 8050753651691517261}
     m_Modifications:
     - target: {fileID: 100004, guid: c34e9023c81b3e54a8bea6d128746dee, type: 3}
@@ -180,6 +202,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 400002, guid: c34e9023c81b3e54a8bea6d128746dee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7881535974431458058}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c34e9023c81b3e54a8bea6d128746dee, type: 3}
 --- !u!4 &4619812614988743224 stripped
 Transform:
@@ -196,6 +224,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 4619812614988743228}
     m_Modifications:
     - target: {fileID: 2331014162471390896, guid: 33b999148840a6c49bd7c3fe787ee9f2, type: 3}
@@ -246,10 +275,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6118483882189188753, guid: 33b999148840a6c49bd7c3fe787ee9f2, type: 3}
+      propertyPath: ProjectileDamage
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 33b999148840a6c49bd7c3fe787ee9f2, type: 3}
 --- !u!198 &4351699188898804647 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7054915795543299796, guid: 33b999148840a6c49bd7c3fe787ee9f2, type: 3}
+  m_PrefabInstance: {fileID: 6740850508749972851}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7881535974431458058 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3525360727613154937, guid: 33b999148840a6c49bd7c3fe787ee9f2, type: 3}
   m_PrefabInstance: {fileID: 6740850508749972851}
   m_PrefabAsset: {fileID: 0}

@@ -5651,7 +5651,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &835408205
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8654,46 +8654,47 @@ MonoBehaviour:
   - waveName: Wave 2
     numberEnemy: 7
     typeEnemies:
-    - {fileID: 716517066815442176, guid: 8fe1f878fb145e1479db4cdf1a4452ca, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
     - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
     spawnInterval: 2
   - waveName: Wave 3
     numberEnemy: 10
     typeEnemies:
-    - {fileID: 716517066815442176, guid: 86241456b3a438c4881dffac2190a2ca, type: 3}
-    - {fileID: 2141805906507996215, guid: 1e9c1d66b86fbbf4d90e6749f0ddc3d3, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
+    - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
     spawnInterval: 2
   - waveName: Wave 4
     numberEnemy: 11
     typeEnemies:
-    - {fileID: 716517066815442176, guid: 48698933dd1451d4dbd4234f1ed742be, type: 3}
-    - {fileID: 2141805906507996215, guid: 7c3c493eeb40cda4e9b1e3b6c554ec39, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
+    - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
     spawnInterval: 2
   - waveName: Wave 5
     numberEnemy: 11
     typeEnemies:
-    - {fileID: 716517066815442176, guid: dbd19da90c142534e8a86a2f900b6528, type: 3}
-    - {fileID: 2141805906507996215, guid: 14b0db50575b94b4583a5a3a71193b73, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
+    - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
     spawnInterval: 2
   - waveName: Wave 6
     numberEnemy: 12
     typeEnemies:
-    - {fileID: 716517066815442176, guid: 7c6a2abda3d7ec84dba00fa7a71c0c3b, type: 3}
-    - {fileID: 2141805906507996215, guid: 498f5419caff8634492389c374236d5d, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
+    - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
+    - {fileID: 8880785581540560948, guid: 71c941654ecde634282d3b7afa862b7a, type: 3}
     spawnInterval: 1.5
   - waveName: Wave 7
     numberEnemy: 14
     typeEnemies:
-    - {fileID: 716517066815442176, guid: 7c6a2abda3d7ec84dba00fa7a71c0c3b, type: 3}
-    - {fileID: 2141805906507996215, guid: 498f5419caff8634492389c374236d5d, type: 3}
-    - {fileID: 8880785581540560948, guid: 1165d316b533077408bb5878e7099c5e, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
+    - {fileID: 8880785581540560948, guid: 71c941654ecde634282d3b7afa862b7a, type: 3}
+    - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
     spawnInterval: 1.8
   - waveName: Wave 8
     numberEnemy: 16
     typeEnemies:
-    - {fileID: 716517066815442176, guid: 7c6a2abda3d7ec84dba00fa7a71c0c3b, type: 3}
-    - {fileID: 2141805906507996215, guid: 498f5419caff8634492389c374236d5d, type: 3}
-    - {fileID: 8880785581540560948, guid: 1165d316b533077408bb5878e7099c5e, type: 3}
+    - {fileID: 716517066815442176, guid: 8d7ae747e6503f84eba794f39b72416b, type: 3}
+    - {fileID: 8880785581540560948, guid: 71c941654ecde634282d3b7afa862b7a, type: 3}
+    - {fileID: 2141805906507996215, guid: e73fabf4944b7de48815e1c6adf82c4e, type: 3}
     spawnInterval: 1.8
   spawnPoints:
   - {fileID: 913917671}
