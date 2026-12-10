@@ -614,6 +614,7 @@ GameObject:
   - component: {fileID: 8129027183292171887}
   - component: {fileID: 6247553540535723025}
   - component: {fileID: -5369987381559526649}
+  - component: {fileID: 4932059898823925968}
   m_Layer: 0
   m_Name: Tow_Gauss1
   m_TagString: Turret
@@ -675,7 +676,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weapon: {fileID: 8050753651691517257}
   projectileParticles: {fileID: 4351699188898804647}
-  range: 10
 --- !u!114 &8129027183292171887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,6 +739,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!135 &4932059898823925968
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8050753651692005741}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 11
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8050753651692005743
 GameObject:
   m_ObjectHideFlags: 0

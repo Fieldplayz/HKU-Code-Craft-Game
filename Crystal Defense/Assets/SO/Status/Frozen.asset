@@ -17,4 +17,4 @@ MonoBehaviour:
   Damage: 0
   DamageTimer: 0
   DecreaseMovementSpeed: 0.5
-  StatusEffectChance: 0.27
+  StatusEffectChance: 0.25

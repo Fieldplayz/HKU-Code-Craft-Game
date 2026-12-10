@@ -4862,6 +4862,7 @@ GameObject:
   - component: {fileID: 6139924512460149510}
   - component: {fileID: 2477765385723334855}
   - component: {fileID: -1497106631844063534}
+  - component: {fileID: 2080782885550660372}
   m_Layer: 0
   m_Name: Tow_Crossbow1 1
   m_TagString: Ballista
@@ -4921,7 +4922,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weapon: {fileID: 2206162759536169275}
   projectileParticles: {fileID: 5870187206779049247}
-  range: 10
 --- !u!114 &6139924512460149510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4985,6 +4985,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!135 &2080782885550660372
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7575387051897395851}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 10
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &2206162759536561087
 PrefabInstance:
   m_ObjectHideFlags: 0

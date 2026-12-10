@@ -64,6 +64,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IKill
         }
     }
 
+    public void SetHealth(float health)
+    {
+        currentHealth = health;
+    }
+
     public void Kill()
     {
         enemy.RewardGold();

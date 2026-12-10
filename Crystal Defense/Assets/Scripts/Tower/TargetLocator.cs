@@ -7,19 +7,15 @@ public class TargetLocator : MonoBehaviour
 {
     [SerializeField] private Transform weapon;
     [SerializeField] private ParticleSystem projectileParticles;
-    [SerializeField] private float range = 15f;
-    private Transform target;
-    private Enemy[] enemies;
+    private List<Enemy> trackedEnemies = new List<Enemy>();
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.InstanceID);
         projectileParticles.tag = gameObject.tag;
 
-        if (enemies.Length > 0)
+        if (trackedEnemies.Count > 0)
         {
-            FindClosestTarget();
             AimWeapon();
         }
         else
@@ -30,46 +26,47 @@ public class TargetLocator : MonoBehaviour
         
     }
 
-    void FindClosestTarget()
+  
+
+    private void AimWeapon()
     {
-        
-        Transform _closestTarget = null;
-        float _maxDistance = Mathf.Infinity;
-
-        foreach(Enemy _enemy in enemies)
+        if (trackedEnemies[0] == null)
         {
-            float _targetDistance = Vector3.Distance(transform.position, _enemy.transform.position);
-
-            if(_targetDistance < _maxDistance)
-            {
-                _closestTarget = _enemy.transform;
-                _maxDistance = _targetDistance;
-            }
-        }
-
-        target = _closestTarget;
-    }
-
-    void AimWeapon()
-    {
-        float _targetDistance = Vector3.Distance(transform.position, target.position);
-
-        weapon.LookAt(target);
-
-        if(_targetDistance < range)
-        {
-            Attack(true);
-            
-        }
-        else
-        {
+            trackedEnemies.RemoveAt(0);
             Attack(false);
+            return;
         }
+
+        weapon.LookAt(trackedEnemies[0].transform);
+        Attack(true);
+
     }
 
-    void Attack(bool isActive)
+    private void Attack(bool isActive)
     {
         var _emissionModule = projectileParticles.emission;
         _emissionModule.enabled = isActive;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.TryGetComponent<Enemy>(out Enemy _enemy))
+        {
+            if (!trackedEnemies.Contains(_enemy))
+            {
+                trackedEnemies.Add(_enemy);
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.TryGetComponent<Enemy>(out Enemy _enemy))
+        {
+            if (trackedEnemies.Contains(_enemy))
+            {
+                trackedEnemies.Remove(_enemy);
+            }
+        }
     }
 }

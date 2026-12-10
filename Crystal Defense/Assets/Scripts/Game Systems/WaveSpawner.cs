@@ -1,22 +1,27 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+
 [System.Serializable]
 public class Wave
 {
     public string waveName;
     public int numberEnemy;
-    public GameObject[] typeEnemies;
+    public EnemyProperty[] typeEnemies;
     public float spawnInterval;
 }
 
+[System.Serializable]
+public class EnemyProperty
+{
+    public GameObject EnemyPrefab;
+    public float Health;
+}
 
 public class WaveSpawner : MonoBehaviour
 {
     public Wave[] waves;
     public Transform[] spawnPoints;
-    //public Animator anim;
-    //public Text waveName;
 
     private Wave currentWave;
     private int currentWaveNumber;
@@ -78,11 +83,13 @@ public class WaveSpawner : MonoBehaviour
     {
         if (canSpawn && nextSpawnTime < Time.time)
         {
-            GameObject randomEnemy = currentWave.typeEnemies[Random.Range(0, currentWave.typeEnemies.Length)];
+            EnemyProperty randomEnemy = currentWave.typeEnemies[Random.Range(0, currentWave.typeEnemies.Length)];
             Transform randomPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
-            Instantiate(randomEnemy, randomPoint.position, Quaternion.identity);
+            GameObject enemyHealth = Instantiate(randomEnemy.EnemyPrefab, randomPoint.position, Quaternion.identity);
+            enemyHealth.GetComponent<EnemyHealth>().SetHealth(randomEnemy.Health);
             currentWave.numberEnemy--;
             nextSpawnTime = Time.time + currentWave.spawnInterval;
+
             if (currentWave.numberEnemy == 0)
             {
                 canSpawn = false;
