@@ -49,8 +49,8 @@ public class EnemyMover : MonoBehaviour
 
     private void FinishPath()
     {
-        enemy.StealGold();
-        gameObject.SetActive(false);
+        gameObject.GetComponent<EnemyHealth>().NotifyAndCleanup();
+        Destroy(gameObject);
     }
 
     private IEnumerator FollowPath()

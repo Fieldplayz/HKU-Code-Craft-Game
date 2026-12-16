@@ -4846,7 +4846,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3ede6959da5f304a9a972b09417c620, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ProjectileDamage: 8
+  ProjectileDamage: 20
   StatusEffect: {fileID: 11400000, guid: a51c04ea6eaece243a58ea5847151e8e, type: 2}
 --- !u!1 &7575387051897395851
 GameObject:
@@ -4922,6 +4922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weapon: {fileID: 2206162759536169275}
   projectileParticles: {fileID: 5870187206779049247}
+  attackRange: 6
 --- !u!114 &6139924512460149510
 MonoBehaviour:
   m_ObjectHideFlags: 0

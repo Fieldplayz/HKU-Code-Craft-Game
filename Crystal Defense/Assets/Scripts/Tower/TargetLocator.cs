@@ -1,72 +1,153 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class TargetLocator : MonoBehaviour
 {
     [SerializeField] private Transform weapon;
     [SerializeField] private ParticleSystem projectileParticles;
-    private List<Enemy> trackedEnemies = new List<Enemy>();
+    [SerializeField] private float attackRange = 10f;
+    private readonly List<EnemyHealth> queuedEnemies = new List<EnemyHealth>();
+    private EnemyHealth currentTarget;
 
-    // Update is called once per frame
+    private void OnDisable()
+    {
+        ClearTrackedEnemies();
+    }
+
+    private void Start()
+    {
+        var _projectileEmission = projectileParticles.emission;
+        _projectileEmission.enabled = false;
+    }
+
     private void Update()
     {
         projectileParticles.tag = gameObject.tag;
 
-        if (trackedEnemies.Count > 0)
+        SyncQueuedEnemies();
+
+        if (!IsValidTarget(currentTarget))
         {
-            AimWeapon();
+            currentTarget = GetNextQueuedEnemy();
+        }
+
+        if (currentTarget != null)
+        {
+            AimWeapon(currentTarget);
         }
         else
         {
-            var _projectileEmission = projectileParticles.emission;
-            _projectileEmission.enabled = false;
+            Attack(false);
         }
-        
     }
 
-  
-
-    private void AimWeapon()
+    private void AimWeapon(EnemyHealth target)
     {
-        if (trackedEnemies[0] == null)
-        {
-            trackedEnemies.RemoveAt(0);
-            Attack(false);
-            return;
-        }
-
-        weapon.LookAt(trackedEnemies[0].transform);
+        weapon.LookAt(target.gameObject.transform.position);
         Attack(true);
-
     }
 
     private void Attack(bool isActive)
     {
-        var _emissionModule = projectileParticles.emission;
-        _emissionModule.enabled = isActive;
+        var emissionModule = projectileParticles.emission;
+        emissionModule.enabled = isActive;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void SyncQueuedEnemies()
     {
-        if (other.gameObject.TryGetComponent<Enemy>(out Enemy _enemy))
+        float distanceToTower = 0f;
+
+        // Drop enemies from the queue that died, or walked out of range
+        for (int i = queuedEnemies.Count - 1; i >= 0; i--)
         {
-            if (!trackedEnemies.Contains(_enemy))
+            EnemyHealth enemy = queuedEnemies[i];
+            if (enemy == null)
             {
-                trackedEnemies.Add(_enemy);
+                queuedEnemies.RemoveAt(i);
+                continue;
+            }
+
+            distanceToTower = Vector3.Distance(transform.position, enemy.transform.position);
+            if (distanceToTower > attackRange)
+            {
+                queuedEnemies.RemoveAt(i);
+            }
+        }
+
+        // Add any active enemies that have just walked into range
+        EnemyHealth[] enemies = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            EnemyHealth enemy = enemies[i];
+            
+            if (enemy == null)
+            {
+                continue;
+            }
+
+            distanceToTower = Vector3.Distance(transform.position, enemy.transform.position);
+            if (distanceToTower <= attackRange)
+            {
+                queuedEnemies.Add(enemy);
+                enemy.OnRemoved += HandleEnemyRemoved;
             }
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private EnemyHealth GetNextQueuedEnemy()
     {
-        if (other.gameObject.TryGetComponent<Enemy>(out Enemy _enemy))
+        while (queuedEnemies.Count > 0)
         {
-            if (trackedEnemies.Contains(_enemy))
+            EnemyHealth candidate = queuedEnemies[0];
+            queuedEnemies.RemoveAt(0);
+
+            if (IsValidTarget(candidate))
             {
-                trackedEnemies.Remove(_enemy);
+                return candidate;
             }
         }
+
+        return null;
+    }
+
+    private bool IsValidTarget(EnemyHealth enemy)
+    {
+        if (enemy == null)
+        {
+            return false;
+        }
+        float distanceToTower = Vector3.Distance(transform.position, enemy.transform.position);
+        return distanceToTower <= attackRange;
+    }
+
+    private void RemoveEnemy(EnemyHealth enemy)
+    {
+        if (!queuedEnemies.Contains(enemy))
+        {
+            return;
+        }
+
+        enemy.OnRemoved -= HandleEnemyRemoved;
+        queuedEnemies.Remove(enemy);
+    }
+
+    private void HandleEnemyRemoved(EnemyHealth enemy)
+    {
+        RemoveEnemy(enemy);
+    }
+
+    private void ClearTrackedEnemies()
+    {
+        for (int i = queuedEnemies.Count - 1; i >= 0; i--)
+        {
+            EnemyHealth enemy = queuedEnemies[i];
+            if (enemy != null)
+            {
+                enemy.OnRemoved -= HandleEnemyRemoved;
+            }
+        }
+
+        queuedEnemies.Clear();
     }
 }

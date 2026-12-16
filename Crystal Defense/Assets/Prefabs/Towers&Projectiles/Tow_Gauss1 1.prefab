@@ -74,6 +74,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weapon: {fileID: 4619812614988743228}
   projectileParticles: {fileID: 4351699188898804647}
+  attackRange: 7
 --- !u!114 &8129027183292171887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,7 +299,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6118483882189188753, guid: 33b999148840a6c49bd7c3fe787ee9f2, type: 3}
       propertyPath: ProjectileDamage
-      value: 12
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

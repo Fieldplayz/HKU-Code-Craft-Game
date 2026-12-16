@@ -26,7 +26,7 @@ public class Bank : MonoBehaviour
 
     public void Withdraw(int amount)
     {
-        currentBalance -= Mathf.Abs(amount);
+        currentBalance -= amount;
         UpdateDisplay();
 
         if (currentBalance < 0)

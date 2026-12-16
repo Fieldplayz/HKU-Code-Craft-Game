@@ -9,19 +9,16 @@ using System.Runtime.CompilerServices;
 [RequireComponent(typeof(Enemy))]
 public class EnemyHealth : MonoBehaviour, IDamageable, IKill
 {
+    public event Action<EnemyHealth> OnRemoved;
+
     [SerializeField] float health = 100;
-    [SerializeField] float ballistaDamage = 10;
-    [SerializeField] float boostedBallistaDamage = 13;
-    [SerializeField] float turretDamage = 15;
-    [SerializeField] float boostedTurretDamage = 18;
     [Tooltip("Adds amount to max Hit Points when enemy dies")]
     [SerializeField] int difficultyRamp = 1;
     [SerializeField] private HealthBar healthBar;
     
 
-    private int damage;
     private float currentHealth = 0;
-
+    private bool isRemoved;
     private Enemy enemy;
     private EnemyStatus enemyStatus;
 
@@ -60,6 +57,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IKill
 
         if (currentHealth <= 0)
         {
+            NotifyAndCleanup();
             Kill();
         }
     }
@@ -72,7 +70,17 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IKill
     public void Kill()
     {
         enemy.RewardGold();
-        health += difficultyRamp;
-        gameObject.SetActive(false);
+        Destroy(gameObject);
+    }
+
+    public void NotifyAndCleanup()
+    {
+        if (isRemoved)
+        {
+            return;
+        }
+
+        isRemoved = true;
+        OnRemoved?.Invoke(this);
     }
 }
